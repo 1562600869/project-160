@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>两栏 Flexbox 布局文档</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #333; line-height: 1.6; padding: 32px; max-width: 960px; margin: 0 auto; background: #f8f9fa; }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; border-bottom: 2px solid #4a90d9; padding-bottom: 4px; }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+    p, ul { margin-bottom: 12px; }
+    ul { padding-left: 20px; }
+    code { background: #e8edf3; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+    pre { background: #282c34; color: #abb2bf; padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; font-size: 0.85rem; line-height: 1.5; }
+
+    /* ===== 演示区公用样式 ===== */
+    .demo { border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; margin-bottom: 16px; background: #fff; }
+    .demo-label { font-size: 0.8rem; color: #666; margin-bottom: 8px; }
+
+    /* ===== 两栏 Flexbox 核心样式 ===== */
+
+    /* 容器 */
+    .flex-container {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* 项目 */
+    .flex-item {
+      padding: 20px;
+      border-radius: 4px;
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+    }
+    .flex-item--left  { background: #4a90d9; }
+    .flex-item--right { background: #50c878; }
+
+    /* ---------- 布局变体 ---------- */
+
+    /* 1. 等宽两栏 */
+    .flex-container--equal .flex-item { flex: 1; }
+
+    /* 2. 固定侧边栏 + 自适应主内容 */
+    .flex-container--sidebar .flex-item--left  { flex: 0 0 200px; }
+    .flex-container--sidebar .flex-item--right { flex: 1; }
+
+    /* 3. 比例分配 1:2 */
+    .flex-container--ratio .flex-item--left  { flex: 1; }
+    .flex-container--ratio .flex-item--right { flex: 2; }
+
+    /* 4. 垂直居中对齐 */
+    .flex-container--center { align-items: center; }
+    .flex-container--center .flex-item--left  { flex: 1; min-height: 60px; }
+    .flex-container--center .flex-item--right { flex: 1; min-height: 120px; }
+
+    /* 5. 两端对齐（固定宽度项目） */
+    .flex-container--between {
+      justify-content: space-between;
+    }
+    .flex-container--between .flex-item { flex: 0 0 45%; }
+
+    /* 6. 反向排列 */
+    .flex-container--reverse {
+      flex-direction: row-reverse;
+    }
+    .flex-container--reverse .flex-item { flex: 1; }
+  </style>
+</head>
+<body>
+
+<h1>两栏 Flexbox 布局文档</h1>
+<p>本文档介绍如何使用 Flexbox 实现常见的两栏布局，涵盖 class 命名、核心属性及多种排列方式。</p>
+
+<!-- ==================== 命名规范 ==================== -->
+<h2>一、Class 命名规范</h2>
+
+<h3>容器（Container）</h3>
+<ul>
+  <li><code>.flex-container</code> &mdash; 基础容器，设置 <code>display: flex</code></li>
+  <li><code>.flex-container--{variant}</code> &mdash; 布局变体修饰符，如 <code>--equal</code>、<code>--sidebar</code></li>
+</ul>
+
+<h3>项目（Item）</h3>
+<ul>
+  <li><code>.flex-item</code> &mdash; 基础项目，定义通用样式（内边距、圆角等）</li>
+  <li><code>.flex-item--left</code> &mdash; 左栏</li>
+  <li><code>.flex-item--right</code> &mdash; 右栏</li>
+</ul>
+
+<pre>/* 基本结构 */
+&lt;div class="flex-container flex-container--equal"&gt;
+  &lt;div class="flex-item flex-item--left"&gt;左栏&lt;/div&gt;
+  &lt;div class="flex-item flex-item--right"&gt;右栏&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<!-- ==================== 核心属性 ==================== -->
+<h2>二、Flex 核心属性</h2>
+
+<h3>容器属性</h3>
+<ul>
+  <li><code>display: flex</code> &mdash; 启用弹性布局</li>
+  <li><code>flex-direction</code> &mdash; 主轴方向，<code>row</code>（默认，水平）| <code>row-reverse</code></li>
+  <li><code>justify-content</code> &mdash; 主轴对齐：<code>flex-start</code> | <code>center</code> | <code>space-between</code></li>
+  <li><code>align-items</code> &mdash; 交叉轴对齐：<code>stretch</code>（默认）| <code>center</code> | <code>flex-start</code> | <code>flex-end</code></li>
+  <li><code>gap</code> &mdash; 项目间距，如 <code>16px</code></li>
+</ul>
+
+<h3>项目属性</h3>
+<ul>
+  <li><code>flex-grow</code> &mdash; 放大比例（默认 0，不放大）</li>
+  <li><code>flex-shrink</code> &mdash; 缩小比例（默认 1，可缩小）</li>
+  <li><code>flex-basis</code> &mdash; 初始大小，如 <code>200px</code>、<code>auto</code></li>
+  <li><code>flex</code> &mdash; 简写：<code>flex: grow shrink basis</code></li>
+</ul>
+
+<pre>/* 常用简写 */
+flex: 1;          /* flex: 1 1 0%   — 等分剩余空间 */
+flex: 0 0 200px;  /* 固定宽度，不伸缩 */
+flex: 2;          /* flex: 2 1 0%   — 占 2 份空间 */</pre>
+
+<!-- ==================== 常见排列 ==================== -->
+<h2>三、常见排列方式（在线演示）</h2>
+
+<!-- 1 -->
+<h3>1. 等宽两栏 <code>flex: 1</code></h3>
+<p>两栏均设置 <code>flex: 1</code>，平分容器宽度。</p>
+<div class="demo">
+  <div class="flex-container flex-container--equal">
+    <div class="flex-item flex-item--left">左栏 flex:1</div>
+    <div class="flex-item flex-item--right">右栏 flex:1</div>
+  </div>
+</div>
+<pre>.flex-container--equal .flex-item { flex: 1; }</pre>
+
+<!-- 2 -->
+<h3>2. 固定侧边栏 + 自适应主内容</h3>
+<p>左栏固定 200px，右栏 <code>flex: 1</code> 占满剩余空间。</p>
+<div class="demo">
+  <div class="flex-container flex-container--sidebar">
+    <div class="flex-item flex-item--left">侧边栏 200px</div>
+    <div class="flex-item flex-item--right">主内容 flex:1</div>
+  </div>
+</div>
+<pre>.flex-item--left  { flex: 0 0 200px; }
+.flex-item--right { flex: 1; }</pre>
+
+<!-- 3 -->
+<h3>3. 比例分配（1:2）</h3>
+<p>左栏 <code>flex: 1</code>，右栏 <code>flex: 2</code>，按 1:2 比例分配空间。</p>
+<div class="demo">
+  <div class="flex-container flex-container--ratio">
+    <div class="flex-item flex-item--left">左栏 flex:1</div>
+    <div class="flex-item flex-item--right">右栏 flex:2</div>
+  </div>
+</div>
+<pre>.flex-item--left  { flex: 1; }
+.flex-item--right { flex: 2; }</pre>
+
+<!-- 4 -->
+<h3>4. 垂直居中对齐 <code>align-items: center</code></h3>
+<p>当两栏高度不同时，较矮的栏在交叉轴上居中。</p>
+<div class="demo">
+  <div class="flex-container flex-container--equal flex-container--center">
+    <div class="flex-item flex-item--left">矮栏</div>
+    <div class="flex-item flex-item--right" style="min-height:120px;">高栏</div>
+  </div>
+</div>
+<pre>.flex-container--center { align-items: center; }</pre>
+
+<!-- 5 -->
+<h3>5. 两端对齐 <code>justify-content: space-between</code></h3>
+<p>两栏各占固定比例，分布在容器两端。</p>
+<div class="demo">
+  <div class="flex-container flex-container--between">
+    <div class="flex-item flex-item--left">左栏 45%</div>
+    <div class="flex-item flex-item--right">右栏 45%</div>
+  </div>
+</div>
+<pre>.flex-container--between { justify-content: space-between; }
+.flex-container--between .flex-item { flex: 0 0 45%; }</pre>
+
+<!-- 6 -->
+<h3>6. 反向排列 <code>flex-direction: row-reverse</code></h3>
+<p>不改变 HTML 顺序，仅通过 CSS 交换两栏视觉位置。</p>
+<div class="demo">
+  <div class="flex-container flex-container--reverse">
+    <div class="flex-item flex-item--left">HTML 中的左栏（显示在右侧）</div>
+    <div class="flex-item flex-item--right">HTML 中的右栏（显示在左侧）</div>
+  </div>
+</div>
+<pre>.flex-container--reverse { flex-direction: row-reverse; }</pre>
+
+</body>
+</html>
